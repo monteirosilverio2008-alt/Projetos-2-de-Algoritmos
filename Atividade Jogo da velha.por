@@ -1,6 +1,7 @@
 programa
-{/*Gabriel Monteiro Silverio
-
+{/*
+   Gabriel Monteiro Silverio
+   Jerusa Silvia de Souza
 
 O aluno deverá implementar o JOGO DA VELHA, usando os conceitos de:
 

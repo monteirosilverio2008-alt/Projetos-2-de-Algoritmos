@@ -15,30 +15,34 @@ O programa deve exibir um menu com as opções de
 2 - Ver placar de vencedores X e O
 
 3 - Sair do programa
+
 */
 
-	funcao inteiro menuinicial(){
+	funcao inteiro MenuInicial(){
 		//Decaração de variavel
 		inteiro R
 		
 		faca{
-			//Opisão 
+			//Opção 
 			escreva("\nJogar(1)")
 		
 			escreva("\nVer Placar de Vencedor (2)")
 		
-			escreva("\nSair do Jogo(3)\n:")	
+			escreva("\nSair do Jogo(3)\n:")
+				
 			leia(R)
-		
-			}enquanto(R<1 ou R>3)//Se não digita as opisão
+			
+			}enquanto(R<1 ou R>3)//Se não digita as opção
 		
 			retorne R
 		
 		}
 
-	funcao Jogar(){
+	funcao inteiro Jogar(){
+		
 		//Decaração de variaveis
 		inteiro tabuleiro[3][3],L=0,C=0,V=0
+		
 
 		//Mostra o Vogo da velha
 		 PreencherTabuleiro(tabuleiro)
@@ -48,7 +52,7 @@ O programa deve exibir um menu com as opções de
 		faca{
 			
 			//Da para coloca em uma fução separada
-			 
+			T++
 			se(V==0){//Para jogado 1 não joga se o jogado 2 vese
 				faca{
 					//Para ele digita quan linha ele vai marca
@@ -65,9 +69,11 @@ O programa deve exibir um menu com as opções de
 					//Para fica deacodo com os os padão das matriz
 					C--
 		
-					}enquanto(L<0 ou L>2 ou C<0 ou C>2)//Ser digita asima do 3 ou meno que 1
+					}enquanto(L<0 ou L>2 ou C<0 ou C>2 ou tabuleiro[L][C] !=0 )
+					//Ser digita asima do 3 ou meno que 1 ou elemntro estive peenchido
 				}
-			//Para regita na matiz
+			//Para registar na matriz
+			
 			tabuleiro[L][C]=1
 			
 			//Para simpa a tela
@@ -77,14 +83,14 @@ O programa deve exibir um menu com as opções de
 			EscrevaTabuleiro(tabuleiro)
 
 			//Para ve se e vitoria do jogado 1
-			V=Verificarvitoria1(tabuleiro)
-
+			V=Verificarvitoria1(tabuleiro,L,C)
+			
+			
 		
-		
 
 
-
-			se(V==0){//Para jogado 2 não joga se o jogado 1 vese
+			T++
+			se(V==0 ){//Para jogado 2 não joga se o jogado 1 vese
 				faca{
 
 					//Para ele digita quan linha ele vai marca
@@ -101,7 +107,7 @@ O programa deve exibir um menu com as opções de
 					//Para fica deacodo com os os padão das matriz
 					C--
 		
-					}enquanto(L<0 ou L>2 ou C<0 ou C>2)//Ser digita asima do 3 ou meno que 1
+					}enquanto(L<0 ou L>2 ou C<0 ou C>2  ou tabuleiro[L][C] !=0)//Ser digita asima do 3 ou meno que 1
 
 			//Para regita na matiz
 			tabuleiro[L][C]=2
@@ -113,11 +119,13 @@ O programa deve exibir um menu com as opções de
 			EscrevaTabuleiro(tabuleiro)
 
 			//Para ve se e vitoria do jogado 2
-			V=Verificarvitoria2(tabuleiro)
+			V=Verificarvitoria2(tabuleiro,L,C)
 			
 			}
 		
-
+	
+		
+		
 			
 		}enquanto(V==0)//PAra continua se de imprate
 		
@@ -125,10 +133,11 @@ O programa deve exibir um menu com as opções de
 
 				//Mostra que o vensedo foi jogado 1
 				escreva("\n\nVitoria do jogador 1")
+				retorne V
 				}senao{
 				//Mostra que o vensedo foi jogado 2	
 				escreva("\n\nVitoria do jogador 2")
-					
+				retorne V
 					}
 			
 		
@@ -171,42 +180,25 @@ O programa deve exibir um menu com as opções de
 		
 		
 		}	
-	funcao inteiro Verificarvitoria1(inteiro tabuleiro[][]){
+	funcao inteiro Verificarvitoria1(inteiro tabuleiro[][],inteiro L ,inteiro C){
 		inteiro V=0
 			//Vitorias por linhas
-			se(tabuleiro[0][0]==1 e tabuleiro[0][1]==1 e tabuleiro[0][2]==1){
+			se(tabuleiro[L][0]==1 e tabuleiro[L][1]==1 e tabuleiro[L][2]==1){
 				V=1
 			
-			}senao se(tabuleiro[1][0]==1 e tabuleiro[1][1]==1 e tabuleiro[1][2]==1){
-				V=1
-				
-				}
-			senao se(tabuleiro[2][0]==1 e tabuleiro[2][1]==1 e tabuleiro[2][2]==1){
-				V=1
-				
-				}
+			}
 
 			//Vitorias por colunas
-			senao se(tabuleiro[0][0]==1 e tabuleiro[1][0]==1 e tabuleiro[2][0]==1){
+			senao se(tabuleiro[0][C]==1 e tabuleiro[1][C]==1 e tabuleiro[2][C]==1){
 				V=1
 				
 				}
-			senao se(tabuleiro[0][1]==1 e tabuleiro[1][1]==1 e tabuleiro[2][1]==1){
-				V=1
-			}
-			senao se(tabuleiro[0][2]==1 e tabuleiro[1][2]==1 e tabuleiro[2][2]==1){
-				V=1
-			}
-
-			senao se(tabuleiro[0][2]==1 e tabuleiro[1][2]==1 e tabuleiro[2][2]==1){
-				V=1
-			}
 
 			//Vitorias Por diagonal
 			senao se(tabuleiro[1][1]==1 e tabuleiro[2][2]==1 e tabuleiro[0][0]==1){
 				V=1
 			}
-			senao se(tabuleiro[1][1]==1 e tabuleiro[1][2]==1 e tabuleiro[2][0]==1){
+			senao se(tabuleiro[0][2]==1 e tabuleiro[1][1]==1 e tabuleiro[2][0]==1){
 				V=1
 			}
 		
@@ -214,70 +206,68 @@ O programa deve exibir um menu com as opções de
 		}
 
 		
-	funcao inteiro Verificarvitoria2(inteiro tabuleiro[][]){
+	funcao inteiro Verificarvitoria2(inteiro tabuleiro[][],inteiro L,inteiro C){
 		inteiro V=0
 			//Vitorias por linhas
-			se(tabuleiro[0][0]==2 e tabuleiro[0][1]==2 e tabuleiro[0][2]==2){
+			se(tabuleiro[L][0]==2 e tabuleiro[L][1]==2 e tabuleiro[L][2]==2){
 				V=2
-			
-			}senao se(tabuleiro[1][0]==2 e tabuleiro[1][1]==2 e tabuleiro[1][2]==2){
-				V=2
-				
-				}
-			senao se(tabuleiro[2][0]==2 e tabuleiro[2][1]==2 e tabuleiro[2][2]==2){
-				V=2
-				
-				}
-
+			}
 			//Vitorias por colunas
-			senao se(tabuleiro[0][0]==2 e tabuleiro[1][0]==2 e tabuleiro[2][0]==2){
+			senao se(tabuleiro[0][C]==2 e tabuleiro[1][C]==2 e tabuleiro[2][C]==2){
 				V=2
 				
 				}
-			senao se(tabuleiro[0][1]==2 e tabuleiro[1][1]==2 e tabuleiro[2][1]==2){
-				V=2
-			}
-			senao se(tabuleiro[0][2]==2 e tabuleiro[1][2]==2 e tabuleiro[2][2]==2){
-				V=2
-			}
-
-			senao se(tabuleiro[0][2]==2 e tabuleiro[1][2]==2 e tabuleiro[2][2]==2){
-				V=2
-			}
-
 			//Vitorias Por diagonal
 			senao se(tabuleiro[1][1]==2 e tabuleiro[2][2]==2 e tabuleiro[0][0]==2){
 				V=2
 			}
-			senao se(tabuleiro[1][1]==2 e tabuleiro[1][2]==2 e tabuleiro[2][0]==2){
+			senao se(tabuleiro[0][2]==2 e tabuleiro[1][1]==2 e tabuleiro[2][0]==2){
 				V=2
 			}
 		
 		retorne V
 		}
-	
+		
+	funcao PlacaVirtoria(inteiro vitoria1,inteiro vitoria2){
+		
+		limpa()
+		escreva("\nTotal de vitoria do jogador 1: vitorias")
+		escreva("\nTotal de vitoria do jogador 2: vitorias")
+		
+		}
 
 
 		
 	funcao inicio()
 	{
 		//Decaração de variavel
-		inteiro Escolha
+		inteiro Escolha,Vitoria,V1=0,V2=0
 		//Chama função menu	
-		Escolha=menuinicial()
-
-		//Quanis opição escolida
-		se(Escolha==1){
-			//Chamar função jogar
-			Jogar()
+		
+		
+		faca{
+			Escolha=MenuInicial()
+			//Quanis opição escolida
+			se(Escolha==1){
+				//Chamar função jogar
+				Vitoria=Jogar()
+				se(Vitoria==1){
+					V1++
+				
+					}senao{
+						V2++
+					
+						}
 			
-			}
-			senao se(Escolha==2){
+				}
+		
+				senao se(Escolha==2){
 				
+					PlacaVirtoria(V1,V2)
+					escreva("\n")
+				}
 				
-				}senao{
-					limpa()
-					}
+		}enquanto(Escolha==1 ou Escolha==2)
 		
 	}
 }

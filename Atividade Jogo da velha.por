@@ -16,16 +16,16 @@ O programa deve exibir um menu com as opções de
 
 3 - Sair do programa
 */
-	//Variaveis globais
+	//Variáveis globais
 	inteiro placar1=0, placar2=0
 	inteiro tabuleiro[3][3]
 
 	funcao inteiro menuinicial(){
-		//Decaração de variavel
+		//Declaração de variável
 		inteiro R
 		
 		faca{
-			//Opisão 
+			//Opção 
 			escreva("\nJogar(1)")
 		
 			escreva("\nVer Placar de Vencedor (2)")
@@ -33,14 +33,14 @@ O programa deve exibir um menu com as opções de
 			escreva("\nSair do Jogo(3)\n:")	
 			leia(R)
 		
-			}enquanto(R<1 ou R>3)//Se não digita as opisão
+			}enquanto(R<1 ou R>3)//Se não digita as opção
 		
 			retorne R
 		
 		}
 
 	funcao Jogar(){
-		//Decaração de variaveis
+		//Decaração de variáveis
 		inteiro L=0,C=0,V=0,jogadas=0
 
 		//Mostra o Vogo da velha
@@ -50,85 +50,85 @@ O programa deve exibir um menu com as opções de
 		 
 		faca{
 			
-			//Da para coloca em uma fução separada
+			//Da para colocar em uma fução separada
 			 
-			se(V==0){//Para jogado 1 não joga se o jogado 2 vese
+			se(V==0){//Para jogador 1 não joga se o jogador 2 vencer
 				faca{
-					//Para ele digita quan linha ele vai marca
+					//Para ele digita qual linha ele vai marca
 					escreva("Jogador 1 - Digite uma linha (1 , 3):")
 					leia(L)
 					
-					//Para fica deacodo com os os padão das matriz
+					//Para fica de acordo com o padrão das matriz
 					L--
 
-					//Para ele digita quan colinha ele vai marca
+					//Para ele digitar qual linha ele vai marca
 					escreva("Jogador 1 - Digite uma Coluna (1 , 3) :")
 					leia(C)
 					
-					//Para fica deacodo com os os padão das matriz
+					//Para fica de acordo com o padrão das matriz
 					C--
 		
-					}enquanto(L<0 ou L>2 ou C<0 ou C>2 ou tabuleiro[L][C]!=0)//Ser digita asima do 3 ou meno que 1 ou casa ocupada
+					}enquanto(L<0 ou L>2 ou C<0 ou C>2 ou tabuleiro[L][C]!=0)//Ser digita acima do 3 ou menor que 1 ou casa ocupada
 				
-				//Para regita na matiz
+				//Para registar na matiz
 				tabuleiro[L][C]=1
 				jogadas++
 				
-				//Para simpa a tela
+				//Para limpar a tela
 				limpa()
 				
-				//Para escreve na tela
+				//Para escrever na tela
 				EscrevaTabuleiro()
 
-				//Para ve se e vitoria do jogado 1
+				//Para ver se a vitoria do jogado 1
 				V=Verificarvitoria1()
 			}
 
 
-			se(V==0 e jogadas<9){//Para jogado 2 não joga se o jogado 1 vese ou se acabaram as casas
+			se(V==0 e jogadas<9){//Para jogador 2 não jogar se o jogador 1 vencer ou se acabaram as casas
 				faca{
 
-					//Para ele digita quan linha ele vai marca
+					//Para ele digita qual linha ele vai marca
 					escreva("Jogador 2 - Digite uma linha (1 , 3):")
 					leia(L)
 					
-					//Para fica deacodo com os os padão das matriz
+					//Para fica de acordo com o padrão das matriz
 					L--
 
-					//Para ele digita quan colinha ele vai marca
+					//Para ele digita qual linha ele vai marca
 					escreva("Jogador 2 - Digite uma Coluna (1 , 3) :")
 					leia(C)
 					
-					//Para fica deacodo com os os padão das matriz
+					//Para fica de acordo com o padrão das matriz
 					C--
 		
-					}enquanto(L<0 ou L>2 ou C<0 ou C>2 ou tabuleiro[L][C]!=0)//Ser digita asima do 3 ou meno que 1 ou casa ocupada
+					}enquanto(L<0 ou L>2 ou C<0 ou C>2 ou tabuleiro[L][C]!=0)//Se digitar acima do 3 ou menor que 1 ou casa ocupada
 
-				//Para regita na matiz
+				//Para registrar na matiz
 				tabuleiro[L][C]=2
 				jogadas++
 				
-				//Para simpa a tela
+				//Para limpar a tela
 				limpa()
 				
-				//Para escreve na tela
+				//Para escrever na tela
 				EscrevaTabuleiro()
 
-				//Para ve se e vitoria do jogado 2
+				//Para ver se a vitoria do jogador 2
 				V=Verificarvitoria2()
 			}
 		
 			
-		}enquanto(V==0 e jogadas<9)//PAra continua se de imprate
+		}enquanto(V==0 e jogadas<9)//PAra continuar se der empate
 		
 			se(V==1){
 
-				//Mostra que o vensedo foi jogado 1
+				//Mostra que o vencedor foi jogador 1
 				escreva("\n\nVitoria do jogador 1")
 				placar1++
 			}
 			senao se(V==2){
-				//Mostra que o vensedo foi jogado 2	
+				//Mostra que o vencedor foi jogador 2	
 				escreva("\n\nVitoria do jogador 2")
 				placar2++
 			}
@@ -139,17 +139,17 @@ O programa deve exibir um menu com as opções de
 		
 		}
 		
-	//Para peenche toda com 0
+	//Para peencher toda com 0
 	funcao  PreencherTabuleiro(){
 		
-		//Varial para controle de peemchimeto de matiz
+		//Variável para controle de preenchimento de matiz
 		inteiro i,j
 
 		
 		para(i=0 ; i<3 ;i++){
 			
 			para(j=0 ; j<3 ;j++){
-			//Para coloca os lemehtos na lilha e colinas	
+			//Para colocar os elementos na linha e colunas	
 			tabuleiro[i][j]=0
 			
 			
@@ -170,7 +170,7 @@ O programa deve exibir um menu com as opções de
 				escreva(tabuleiro[i][j]," ")
 			
 				}
-			//pula um alinha
+			//pula uma linha
 			escreva("\n")
 			}
 		
@@ -272,7 +272,7 @@ O programa deve exibir um menu com as opções de
 			//Chama função menu	
 			Escolha=menuinicial()
 
-			//Quanis opição escolida
+			//Quais opção escolhida
 			se(Escolha==1){
 				//Chamar função jogar
 				Jogar()
